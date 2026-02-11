@@ -1,0 +1,112 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T16:29:50.442Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 5,
+    "items": [
+      {
+        "id": "REQ-15",
+        "summary": "Extend Module 1 (Interest Income) loan capture to include a required “Loan Disbursement Date” field and persist it on each loan record.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/store/types.ts",
+          "frontend/src/components/interest/LoanForm.tsx",
+          "frontend/src/components/interest/LoanList.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/store/types.ts",
+          "frontend/src/components/interest/LoanForm.tsx",
+          "frontend/src/components/interest/LoanList.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "On the Interest Income page, generate and display an interest-based collection reminder schedule per loan using the loan disbursement date, showing (a) due dates and (b) amounts to collect per due date.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/lib/interestReminderSchedule.ts",
+          "frontend/src/components/interest/LoanRemindersSchedule.tsx",
+          "frontend/src/components/interest/LoanList.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/lib/interestReminderSchedule.ts",
+          "frontend/src/components/interest/LoanRemindersSchedule.tsx",
+          "frontend/src/components/interest/LoanList.tsx"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Update the local WaveData schema and data portability to support the new Interest Income disbursement date and the new CASHFLOW module data, including backwards-compatible loading/migration from existing localStorage data.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/store/types.ts",
+          "frontend/src/store/storage.ts",
+          "frontend/src/store/WaveDataContext.tsx",
+          "frontend/src/store/validation.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/store/types.ts",
+          "frontend/src/store/storage.ts",
+          "frontend/src/store/WaveDataContext.tsx",
+          "frontend/src/store/validation.ts"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Add Module 4 named “CASHFLOW” to the app navigation and routing, with an English UI that summarizes realized M(P/L) outcomes in a compact format.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CashflowPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppShell.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CashflowPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppShell.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "In the CASHFLOW module, compute and show per-bookie overall pay/collect totals after each finalized match, and also compute an overall per-bookie total across all finalized matches so the user can finalize how much they have to pay or collect.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/lib/cashflowCalculations.ts",
+          "frontend/src/pages/CashflowPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/lib/cashflowCalculations.ts",
+          "frontend/src/pages/CashflowPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/interest/LoanForm.tsx",
+    "frontend/src/components/interest/LoanList.tsx",
+    "frontend/src/components/interest/LoanRemindersSchedule.tsx",
+    "frontend/src/lib/cashflowCalculations.ts",
+    "frontend/src/lib/interestReminderSchedule.ts",
+    "frontend/src/pages/CashflowPage.tsx",
+    "frontend/src/store/WaveDataContext.tsx",
+    "frontend/src/store/storage.ts",
+    "frontend/src/store/types.ts",
+    "frontend/src/store/validation.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

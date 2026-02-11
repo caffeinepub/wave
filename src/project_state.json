@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Project WAVE: a Windows-suitable local-first web app storing data in local files, with modules for Interest Income loans (now including loan disbursement date and interest-based payment due-date reminders), Property Details (including collateral-linked land acquired), Match Betting P/L tracking (with declared winner/post-match summaries), a Dashboard with graphs, and a new CASHFLOW module that aggregates M(P/L) results into per-match and overall per-bookie pay/collect summaries.",
+  "architectural_notes": [
+    "Store application data locally in files on the machine where the app is installed (no server dependency implied)",
+    "Property module should reference/cross-link collateral land data from the interest-income loans module for loans that are still pending",
+    "Module 3 should support a 'declared winner' state per match that triggers a finalized (realized) P/L view using the winner team’s computed amount.",
+    "Module 1 should store a loan disbursement date and derive a reminder schedule (due dates + amounts to collect) from tenure/interest inputs.",
+    "Add a CASHFLOW module that persists summarized Match P/L outcomes and aggregates totals per bookie across matches (pay vs collect)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-set-the-application-name-to-wave-across-the-ui-app-header-home-title-and-browser-tab-title",
+      "title": "Set the application name to “WAVE” across the UI (app header/home title and browser tab title).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-local-first-data-persistence-stored-on-the-user-s-machine-via-the-browser-no-external-database-all-module-data-must-persist-across-refresh-reopen-and-users-must-be-able-to-export-all-app-data-to-a-local-file-and-import-it-back",
+      "title": "Implement local-first data persistence stored on the user’s machine via the browser (no external database): all module data must persist across refresh/reopen, and users must be able to export all app data to a local file and import it back.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-module-1-interest-income-page-with-a-loan-input-form-capturing-lender-s-name-collateral-collateral-information-principal-amount-tenure-value-tenure-unit-months-or-years-and-interest-rate-store-submitted-loans-as-records-that-can-be-listed-edited-deleted",
+      "title": "Create Module 1: “Interest Income” page with a loan input form capturing: lender’s name, collateral, collateral information, principal amount, tenure value, tenure unit (months or years), and interest rate; store submitted loans as records that can be listed/edited/deleted.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-the-same-module-1-page-display-computed-insights-below-the-input-area-for-a-total-money-earned-through-interest-and-b-total-money-currently-in-flow-principal-outstanding-derived-from-the-stored-loan-records",
+      "title": "On the same Module 1 page, display computed insights below the input area for: (a) total money earned through interest and (b) total money currently in flow (principal outstanding), derived from the stored loan records.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-module-2-property-details-page-to-capture-and-store-property-records-with-user-provided-inputs-property-details-description-address-purchase-price-and-date-of-acquisition-allow-listing-edited-deleted-of-saved-property-records",
+      "title": "Create Module 2: “Property Details” page to capture and store property records with user-provided inputs: property details/description, address, purchase price, and date of acquisition; allow listing/edited/deleted of saved property records.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-module-2-show-a-land-acquired-as-collateral-pending-loans-section-that-pulls-from-module-1-data-display-collateral-land-details-tied-to-loans-that-are-still-pending-and-hide-remove-them-when-that-loan-is-no-longer-pending",
+      "title": "In Module 2, show a “Land acquired as collateral (pending loans)” section that pulls from Module 1 data: display collateral/land details tied to loans that are still pending, and hide/remove them when that loan is no longer pending.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-module-3-m-p-l-page-that-first-captures-match-details-match-type-t20-or-odi-team-1-name-team-2-name-and-then-allows-adding-multiple-bet-entries-for-that-match-with-inputs-favorite-team-one-of-the-two-teams-rate-at-which-bet-was-placed-khaya-or-lagaya-bet-amount-and-bookie-name-store-matches-and-their-entries-locally",
+      "title": "Create Module 3: “M(P/L)” page that first captures match details (match type: T20 or ODI; team 1 name; team 2 name) and then allows adding multiple bet entries for that match with inputs: favorite team (one of the two teams), rate at which bet was placed, “khaya” or “lagaya”, bet amount, and bookie name; store matches and their entries locally.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-module-3-compute-and-display-a-live-match-p-l-if-team-wins-report-that-updates-after-every-entry-the-report-must-show-both-team-names-and-under-each-the-amount-if-that-team-wins-amounts-must-be-colored-green-for-profit-and-red-for-loss-use-exactly-these-formulas-per-entry-and-sum-across-entries-if-lagaya-on-team-fav-on-team-fav-rate-1-betamount-and-on-other-team-betamount-if-khaya-on-team-fav-on-team-fav-rate-1-betamount-and-on-other-team-betamount",
+      "title": "In Module 3, compute and display a live “Match P/L if Team Wins” report that updates after every entry. The report must show both team names and, under each, the amount if that team wins; amounts must be colored green for profit and red for loss. Use exactly these formulas per entry and sum across entries: If lagaya on team fav: on team_fav = +(rate-1)*betAmount and on other team = -(betAmount). If khaya on team fav: on team_fav = -(rate-1)*betAmount and on other team = +(betAmount).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-module-3-display-a-per-bookie-summary-table-that-aggregates-the-same-if-team-a-wins-if-team-b-wins-p-l-amounts-per-bookie-bookie-name-as-grouping-key-and-updates-after-every-entry-include-explanatory-text-that-the-bookie-is-the-counterparty-you-pay-if-you-lose-and-receive-money-if-you-win",
+      "title": "In Module 3, display a per-bookie summary table that aggregates the same “if Team A wins / if Team B wins” P/L amounts per bookie (bookie name as grouping key) and updates after every entry. Include explanatory text that the bookie is the counterparty (you pay if you lose and receive money if you win).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-home-dashboard-page-that-shows-insights-across-all-modules-using-graphs-including-at-least-one-circular-donut-pie-visualization-the-dashboard-must-include-a-summary-of-income-through-different-sources-e-g-interest-vs-match-outcomes-and-b-summaries-for-different-matches",
+      "title": "Create a Home/Dashboard page that shows insights across all modules using graphs, including at least one circular (donut/pie) visualization. The dashboard must include: (a) summary of income through different sources (e.g., interest vs match outcomes) and (b) summaries for different matches.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-non-blue-non-purple-visual-theme-for-wave-colors-typography-spacing-and-component-styling-and-apply-it-consistently-across-navigation-forms-tables-and-dashboards",
+      "title": "Add a coherent, non-blue/non-purple visual theme for WAVE (colors, typography, spacing, and component styling) and apply it consistently across navigation, forms, tables, and dashboards.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-module-3-match-data-to-support-declaring-a-winner-for-a-match-and-persisting-that-declaration-locally",
+      "title": "Extend Module 3 match data to support declaring a winner for a match and persisting that declaration locally.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-the-module-3-match-p-l-page-add-a-declare-winner-ui-for-the-currently-selected-match-that-lets-the-user-select-the-winning-team-team-1-or-team-2-save-it-and-optionally-clear-unset-it",
+      "title": "On the Module 3 (Match P/L) page, add a “Declare Winner” UI for the currently selected match that lets the user select the winning team (Team 1 or Team 2), save it, and optionally clear/unset it.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-a-winner-is-declared-for-a-match-in-module-3-display-a-detailed-post-match-summary-that-a-summarizes-all-bet-entries-b-summarizes-all-bookie-entries-and-c-shows-the-final-p-l-under-both-teams-while-interpreting-the-declared-winner-team-s-amount-as-the-realized-profit-loss",
+      "title": "After a winner is declared for a match in Module 3, display a detailed post-match summary that (a) summarizes all bet entries, (b) summarizes all bookie entries, and (c) shows the final P/L under both teams while interpreting the declared winner team’s amount as the realized profit/loss.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-module-1-interest-income-loan-capture-to-include-a-required-loan-disbursement-date-field-and-persist-it-on-each-loan-record",
+      "title": "Extend Module 1 (Interest Income) loan capture to include a required “Loan Disbursement Date” field and persist it on each loan record.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-the-interest-income-page-generate-and-display-an-interest-based-collection-reminder-schedule-per-loan-using-the-loan-disbursement-date-showing-a-due-dates-and-b-amounts-to-collect-per-due-date",
+      "title": "On the Interest Income page, generate and display an interest-based collection reminder schedule per loan using the loan disbursement date, showing (a) due dates and (b) amounts to collect per due date.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-local-wavedata-schema-and-data-portability-to-support-the-new-interest-income-disbursement-date-and-the-new-cashflow-module-data-including-backwards-compatible-loading-migration-from-existing-localstorage-data",
+      "title": "Update the local WaveData schema and data portability to support the new Interest Income disbursement date and the new CASHFLOW module data, including backwards-compatible loading/migration from existing localStorage data.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-module-4-named-cashflow-to-the-app-navigation-and-routing-with-an-english-ui-that-summarizes-realized-m-p-l-outcomes-in-a-compact-format",
+      "title": "Add Module 4 named “CASHFLOW” to the app navigation and routing, with an English UI that summarizes realized M(P/L) outcomes in a compact format.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-cashflow-module-compute-and-show-per-bookie-overall-pay-collect-totals-after-each-finalized-match-and-also-compute-an-overall-per-bookie-total-across-all-finalized-matches-so-the-user-can-finalize-how-much-they-have-to-pay-or-collect",
+      "title": "In the CASHFLOW module, compute and show per-bookie overall pay/collect totals after each finalized match, and also compute an overall per-bookie total across all finalized matches so the user can finalize how much they have to pay or collect.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Set up WAVE as a Windows-suitable web app with data stored in local files on the installed machine",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Module 1: Interest income (loans) input page capturing lender name, collateral + info, principal, tenure (months/years), interest rate; show insights for interest earned and money currently in flow",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Module 2: Property details input (property details, address, purchase price, acquisition date) and display land acquired as collateral from pending loans (linked from Module 1)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Module 3: Match P/L tracker (T20/ODI, team names, entries with fav team, rate, khaya/lagaya, bet amount, bookie) with live per-team win P/L report using provided formulas; per-bookie summaries",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Home page dashboard with graphs/circular charts showing insights across all modules, including income summaries by source and by match",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Module 3: Add ability to declare the match winner, then show a detailed post-match summary of all match entries and per-bookie entries, plus final P/L under both teams and interpret the winner team’s amount as the realized profit/loss",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Module 1 (Interest Income): add loan disbursement date and generate reminders/schedule with due dates to collect payments and calculated amounts based on interest",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add Module 4 named CASHFLOW: store M(P/L) outcomes in summary format and provide per-bookie overall totals after each match so the user can finalize how much to pay or collect",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "WAVE",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

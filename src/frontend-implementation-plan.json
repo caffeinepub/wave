@@ -1,0 +1,142 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Loan disbursement date + interest collection schedule + CASHFLOW module (local-first)",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Add required Loan Disbursement Date field to Interest Income loan create/edit flow and persist it in local-first storage.",
+      "acceptanceCriteria": [
+        "The Interest Income loan form includes a required date input labeled “Loan Disbursement Date *”.",
+        "When creating a new loan, the disbursement date is saved with the loan record in local-first storage.",
+        "When editing an existing loan, the saved disbursement date is shown and can be updated.",
+        "Loan list/table views continue to work without runtime errors after the schema change."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/store/types.ts",
+          "operation": "modify",
+          "description": "Extend the Loan type to include a persisted disbursement date field (and update schema version as needed for local-first evolution)."
+        },
+        {
+          "path": "frontend/src/components/interest/LoanForm.tsx",
+          "operation": "modify",
+          "description": "Add a required date input labeled “Loan Disbursement Date *”, preload it on edit, validate it on submit, and include it in the saved loan payload. Use existing shadcn-ui form primitives already in the file (Verify the component's usage instructions before implementing)."
+        },
+        {
+          "path": "frontend/src/components/interest/LoanList.tsx",
+          "operation": "modify",
+          "description": "Ensure loan table rendering remains robust with the updated Loan shape (handle missing disbursement date safely for older records) and avoid runtime errors after the schema change."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Compute and display an interest-based collection reminder schedule per loan using the disbursement date (due dates + amount per due date).",
+      "acceptanceCriteria": [
+        "For each loan, the UI displays a “Reminders / Collection Schedule” section that lists upcoming due dates and an amount for each item.",
+        "The schedule is computed from stored loan fields including principalAmount, interestRate, tenureValue, tenureUnit, and disbursement date.",
+        "The schedule updates immediately when a loan is added/edited (including changes to interest rate, tenure, or disbursement date).",
+        "All user-facing amounts are formatted in INR (₹), and due dates are displayed in a readable English date format.",
+        "If a loan does not yet have a disbursement date (e.g., older imported data), the schedule area shows a clear message prompting the user to set the disbursement date."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/interestReminderSchedule.ts",
+          "operation": "create",
+          "description": "Implement pure utilities to generate a per-loan reminder schedule (due dates and per-period collect amount) based on principalAmount, interestRate, tenureValue, tenureUnit, and disbursement date; include helpers for INR/date formatting where appropriate."
+        },
+        {
+          "path": "frontend/src/components/interest/LoanRemindersSchedule.tsx",
+          "operation": "create",
+          "description": "Create a “Reminders / Collection Schedule” UI component that renders the computed schedule list (or a clear prompt if disbursement date is missing) with INR formatting and readable English dates. Use existing shadcn-ui Card/Table/Alert building blocks where suitable (Verify the component's usage instructions before implementing)."
+        },
+        {
+          "path": "frontend/src/components/interest/LoanList.tsx",
+          "operation": "modify",
+          "description": "Wire the LoanRemindersSchedule component into the Interest Income page flow by rendering a schedule section per loan (computed from the stored loan data), ensuring it re-renders immediately on add/edit. Use existing shadcn-ui table structure without introducing orphan UI (Verify the component's usage instructions before implementing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Evolve WaveData schema to include loan disbursement date and a new CASHFLOW collection; add backwards-compatible localStorage loading/migration and keep export/import working.",
+      "acceptanceCriteria": [
+        "WaveData type definitions are updated to include: (1) the loan disbursement date field and (2) a new top-level collection for CASHFLOW module records.",
+        "The app can load existing users’ localStorage data created before this change without crashing; missing new fields are defaulted safely.",
+        "Exported JSON includes the new fields/collections, and importing a previously exported file restores them.",
+        "Import validation is updated so that valid exports produced by the updated app can be imported successfully."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/store/types.ts",
+          "operation": "modify",
+          "description": "Update WaveData definitions to add a top-level CASHFLOW collection (e.g., cashflowRecords) and include the loan disbursement date field; bump SCHEMA_VERSION to the new version used by updated exports."
+        },
+        {
+          "path": "frontend/src/store/storage.ts",
+          "operation": "modify",
+          "description": "Update getEmptyData() to include the new CASHFLOW collection and ensure the default dataset remains schema-compliant for local-first persistence."
+        },
+        {
+          "path": "frontend/src/store/WaveDataContext.tsx",
+          "operation": "modify",
+          "description": "Add localStorage migration/normalization on initial load so older stored datasets safely default missing new fields/collections (including loan disbursement date and CASHFLOW collection) without crashing, while preserving existing data."
+        },
+        {
+          "path": "frontend/src/store/validation.ts",
+          "operation": "modify",
+          "description": "Update import validation to require/validate the new CASHFLOW collection in updated exports and maintain compatibility expectations for the updated schema version."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Add a new Module 4 “CASHFLOW” in navigation and routing with an English UI summarizing realized match outcomes (finalized vs not finalized).",
+      "acceptanceCriteria": [
+        "A new navigation item labeled “CASHFLOW” is added alongside Dashboard / Interest Income / Property Details / M(P/L).",
+        "A new route/page is available for CASHFLOW and renders without console errors.",
+        "The CASHFLOW page lists match-level realized summaries based on Module 3 data for matches where a winner has been declared, and clearly marks matches without a declared winner as not finalized."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CashflowPage.tsx",
+          "operation": "create",
+          "description": "Create the CASHFLOW page with an English, compact summary UI that lists matches and indicates whether each match is finalized (winner declared) or not finalized. Use existing shadcn-ui layout primitives (Card/Table/Badge/Alert) to keep styling consistent (Verify the component's usage instructions before implementing)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register a new /cashflow route that renders CashflowPage and add it to the router tree (ensure it is reachable and not an orphan route)."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Add a new navigation item labeled “CASHFLOW” alongside existing modules, wired to the /cashflow route, using the existing nav button pattern (Verify the component's usage instructions before implementing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "In CASHFLOW, compute realized per-bookie pay/collect per finalized match and aggregate overall per-bookie totals across all finalized matches, updating when winners change.",
+      "acceptanceCriteria": [
+        "For each match with a declared winner, CASHFLOW displays a per-bookie realized amount for that match (positive means collect from bookie, negative means pay to bookie), using the same underlying P/L logic already used in Module 3.",
+        "CASHFLOW displays an “Overall by Bookie” section that aggregates realized amounts across all finalized matches.",
+        "Amounts are color-coded consistently (profit/collect vs loss/pay) and formatted in INR (₹).",
+        "Changing a match’s declared winner (set/clear/change) causes CASHFLOW realized values to update accordingly."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/cashflowCalculations.ts",
+          "operation": "create",
+          "description": "Implement derived CASHFLOW calculations that reuse existing Module 3 P/L logic (via matchPlCalculations helpers) to compute (1) realized per-bookie amounts for each finalized match and (2) overall per-bookie totals across all finalized matches."
+        },
+        {
+          "path": "frontend/src/pages/CashflowPage.tsx",
+          "operation": "modify",
+          "description": "Render per-finalized-match per-bookie realized totals and an “Overall by Bookie” aggregate section; format all amounts in INR (₹) and apply consistent color-coding for collect vs pay using the existing design tokens/classes and shadcn-ui tables/cards (Verify the component's usage instructions before implementing)."
+        }
+      ]
+    }
+  ]
+}

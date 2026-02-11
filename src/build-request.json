@@ -1,0 +1,116 @@
+{
+  "kind": "build_request",
+  "title": "Add loan disbursement date with interest-based collection reminders + new CASHFLOW module for realized bookie pay/collect totals",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "text": "Extend Module 1 (Interest Income) loan capture to include a required “Loan Disbursement Date” field and persist it on each loan record.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "in interest income ask for date of loan disbursement"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The Interest Income loan form includes a required date input labeled “Loan Disbursement Date *”.",
+        "When creating a new loan, the disbursement date is saved with the loan record in local-first storage.",
+        "When editing an existing loan, the saved disbursement date is shown and can be updated.",
+        "Loan list/table views continue to work without runtime errors after the schema change."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "On the Interest Income page, generate and display an interest-based collection reminder schedule per loan using the loan disbursement date, showing (a) due dates and (b) amounts to collect per due date.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "use that to create a reminder with due dates on which to collect money and how much money according to interest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "For each loan, the UI displays a “Reminders / Collection Schedule” section that lists upcoming due dates and an amount for each item.",
+        "The schedule is computed from stored loan fields including principalAmount, interestRate, tenureValue, tenureUnit, and disbursement date.",
+        "The schedule updates immediately when a loan is added/edited (including changes to interest rate, tenure, or disbursement date).",
+        "All user-facing amounts are formatted in INR (₹), and due dates are displayed in a readable English date format.",
+        "If a loan does not yet have a disbursement date (e.g., older imported data), the schedule area shows a clear message prompting the user to set the disbursement date."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Update the local WaveData schema and data portability to support the new Interest Income disbursement date and the new CASHFLOW module data, including backwards-compatible loading/migration from existing localStorage data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "add 4th module naming CASHFLOW"
+        ]
+      },
+      "acceptanceCriteria": [
+        "WaveData type definitions are updated to include: (1) the loan disbursement date field and (2) a new top-level collection for CASHFLOW module records.",
+        "The app can load existing users’ localStorage data created before this change without crashing; missing new fields are defaulted safely.",
+        "Exported JSON includes the new fields/collections, and importing a previously exported file restores them.",
+        "Import validation is updated so that valid exports produced by the updated app can be imported successfully."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Add Module 4 named “CASHFLOW” to the app navigation and routing, with an English UI that summarizes realized M(P/L) outcomes in a compact format.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "add 4th module naming CASHFLOW in that store the data of M(P/L) in summary format"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new navigation item labeled “CASHFLOW” is added alongside Dashboard / Interest Income / Property Details / M(P/L).",
+        "A new route/page is available for CASHFLOW and renders without console errors.",
+        "The CASHFLOW page lists match-level realized summaries based on Module 3 data for matches where a winner has been declared, and clearly marks matches without a declared winner as not finalized."
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "In the CASHFLOW module, compute and show per-bookie overall pay/collect totals after each finalized match, and also compute an overall per-bookie total across all finalized matches so the user can finalize how much they have to pay or collect.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "give every bookie an overall sumup after each match so user could now final how much he has to pay or collect"
+        ]
+      },
+      "acceptanceCriteria": [
+        "For each match with a declared winner, CASHFLOW displays a per-bookie realized amount for that match (positive means collect from bookie, negative means pay to bookie), using the same underlying P/L logic already used in Module 3.",
+        "CASHFLOW displays an “Overall by Bookie” section that aggregates realized amounts across all finalized matches.",
+        "Amounts are color-coded consistently (profit/collect vs loss/pay) and formatted in INR (₹).",
+        "Changing a match’s declared winner (set/clear/change) causes CASHFLOW realized values to update accordingly."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Keep the backend as a single Motoko actor; do not introduce additional backend services or external databases.",
+    "All new functionality must remain local-first (persist to the user’s browser storage and support existing export/import flow)."
+  ],
+  "nonGoals": [
+    "No third-party reminders/notifications (no email/SMS/push notifications).",
+    "No WebSocket/real-time features.",
+    "No external database or server-side cashflow ledger; CASHFLOW remains derived from and/or stored within the local WaveData dataset."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

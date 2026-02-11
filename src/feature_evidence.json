@@ -1,0 +1,105 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-extend-module-1-interest-income-loan-capture-to-include-a-required-loan-disbursement-date-field-and-persist-it-on-each-loan-record",
+      "featureTitle": "Extend Module 1 (Interest Income) loan capture to include a required “Loan Disbursement Date” field and persist it on each loan record.",
+      "files": [
+        "frontend/src/components/interest/LoanForm.tsx",
+        "frontend/src/components/interest/LoanList.tsx",
+        "frontend/src/store/types.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-on-the-interest-income-page-generate-and-display-an-interest-based-collection-reminder-schedule-per-loan-using-the-loan-disbursement-date-showing-a-due-dates-and-b-amounts-to-collect-per-due-date",
+      "featureTitle": "On the Interest Income page, generate and display an interest-based collection reminder schedule per loan using the loan disbursement date, showing (a) due dates and (b) amounts to collect per due date.",
+      "files": [
+        "frontend/src/components/interest/LoanList.tsx",
+        "frontend/src/components/interest/LoanRemindersSchedule.tsx",
+        "frontend/src/lib/interestReminderSchedule.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-local-wavedata-schema-and-data-portability-to-support-the-new-interest-income-disbursement-date-and-the-new-cashflow-module-data-including-backwards-compatible-loading-migration-from-existing-localstorage-data",
+      "featureTitle": "Update the local WaveData schema and data portability to support the new Interest Income disbursement date and the new CASHFLOW module data, including backwards-compatible loading/migration from existing localStorage data.",
+      "files": [
+        "frontend/src/store/WaveDataContext.tsx",
+        "frontend/src/store/storage.ts",
+        "frontend/src/store/types.ts",
+        "frontend/src/store/validation.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-module-4-named-cashflow-to-the-app-navigation-and-routing-with-an-english-ui-that-summarizes-realized-m-p-l-outcomes-in-a-compact-format",
+      "featureTitle": "Add Module 4 named “CASHFLOW” to the app navigation and routing, with an English UI that summarizes realized M(P/L) outcomes in a compact format.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/pages/CashflowPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-in-the-cashflow-module-compute-and-show-per-bookie-overall-pay-collect-totals-after-each-finalized-match-and-also-compute-an-overall-per-bookie-total-across-all-finalized-matches-so-the-user-can-finalize-how-much-they-have-to-pay-or-collect",
+      "featureTitle": "In the CASHFLOW module, compute and show per-bookie overall pay/collect totals after each finalized match, and also compute an overall per-bookie total across all finalized matches so the user can finalize how much they have to pay or collect.",
+      "files": [
+        "frontend/src/lib/cashflowCalculations.ts",
+        "frontend/src/pages/CashflowPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
